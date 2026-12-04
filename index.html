@@ -114,11 +114,36 @@
       @keyframes b-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
       @keyframes b-ping { 0% { opacity: 1; transform: scale(1.14); } 8% { opacity: 1; transform: scale(1); } 46% { opacity: 0; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
       @keyframes b-ring { 0% { opacity: .8; transform: scale(.27); } 48% { opacity: 0; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+      /* THE NEW LOOK'S LAUNCH SCREEN (2026-12-04, his pick "1 white" of 0-DOCS/mockups/splash-2026-12-04): only on a device where the
+         admin has used the new look (html.b-world, set by the script below from the same localStorage marks newHome.js keeps).
+         Members never get the class, so none of this applies and its picture never downloads for them.
+         The blurred night stadium behind, the logo on its theme tile as a flat, the name on its own in white, and the four lights as
+         small round flats (purple, then three blue, as the splash always was) pressing in one after another, never turning white. */
+      html.b-world #boot { background: #0b1113; overflow: hidden; }
+      html.b-world #boot::before { content: ""; position: absolute; inset: -40px; background: url(/world/world-night.webp) 45% 40% / cover no-repeat;
+        filter: blur(14px) brightness(.55) saturate(1.1); transform: scale(1.08); }
+      html.b-world #boot .b-wrap { position: relative; gap: 24px; }
+      html.b-world #boot img { box-sizing: border-box; width: 128px; height: 128px; padding: 12px; border: 2px solid #000; border-radius: 26px;
+        background-color: var(--b-tile, #058890);
+        background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+        outline: 1.5px solid rgba(255,255,255,.48); outline-offset: -6px; box-shadow: 0 3px 0 #06090b, 0 7px 9px -3px rgba(0,0,0,.4), 0 14px 30px rgba(0,0,0,.45); }
+      html.b-world #boot .b-name { gap: 4px; font-size: 19px; line-height: 1.2; letter-spacing: .26em; padding-left: .26em; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
+      html.b-world #boot .b-dots { height: auto; margin-top: 0; }
+      html.b-world #boot .b-dots i { width: 22px; height: 22px; background-color: #06aeb9; background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17));
+        outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; box-shadow: 0 3px 0 #06090b, 0 6px 7px -3px rgba(0,0,0,.4); animation: b-press 2s ease-in-out infinite; }
+      html.b-world #boot .b-dots i:nth-child(1) { background-color: #96318d; }
+      html.b-world #boot .b-dots i:nth-child(2) { animation-delay: .5s; }
+      html.b-world #boot .b-dots i:nth-child(3) { animation-delay: 1s; }
+      html.b-world #boot .b-dots i:nth-child(4) { animation-delay: 1.5s; }
+      html.b-world #boot .b-dots i::before, html.b-world #boot .b-dots i::after { display: none; }
+      @keyframes b-press { 0%, 30%, 100% { transform: translateY(0); box-shadow: 0 3px 0 #06090b, 0 6px 7px -3px rgba(0,0,0,.4); } 8%, 20% { transform: translateY(3px); box-shadow: 0 0 0 #06090b; } }
+      @media (max-width: 500px) { html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
       @media (prefers-reduced-motion: reduce) {
         #boot img, #boot .b-name { animation: none; }
         #boot .b-dots i::after, #boot .b-dots i::before { animation: none; }
         #boot .b-dots i:nth-child(1)::after { opacity: 1; }
         #boot.is-leaving img { transform: none; }
+        html.b-world #boot .b-dots i { animation: none; }
       }
     </style>
     <!-- THEME, APPLIED BEFORE THE FIRST PAINT.
@@ -157,6 +182,20 @@
         } catch (e) { /* storage off / private mode — the default RDM colours above are correct */ }
       })();
     </script>
+    <!-- THE NEW LOOK'S LAUNCH SCREEN, ADMIN DEVICES ONLY (2026-12-04): the same two marks src/stadium/newHome.js keeps (this device has
+         worn the new look, and the switch in Settings > Look is not off). A member's device never has the first, so it keeps the splash
+         above untouched. The tile takes the theme's logo colour (--home-logo-bg in src/index.css). -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("rdm.world.device") !== "1" || localStorage.getItem("rdm.home.new") === "0") return;
+          var h = document.documentElement; h.classList.add("b-world");
+          var TILE = { purple: "#96318d", teal: "#058890", orange: "#d35400" };
+          var t = (JSON.parse(localStorage.getItem("rdm.appearance") || "{}") || {}).theme;
+          if (TILE[t]) h.style.setProperty("--b-tile", TILE[t]);
+        } catch (e) { /* storage off: the usual splash */ }
+      })();
+    </script>
     <script type="module" crossorigin src="/assets/index-CQd1OHyp.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-xy9g0EdQ.js">
@@ -171,6 +210,6 @@
         <div class="b-dots" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
