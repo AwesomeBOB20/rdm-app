@@ -145,6 +145,12 @@
       html.b-world #boot .b-dots i::before, html.b-world #boot .b-dots i::after { display: none; }
       @keyframes b-press { 0%, 30%, 100% { transform: translateY(0); box-shadow: 0 3px 0 #06090b, 0 6px 7px -3px rgba(0,0,0,.4); } 8%, 20% { transform: translateY(3px); box-shadow: 0 0 0 #06090b; } }
       @media (max-width: 500px) { html.b-world #boot .b-wrap { transform: translate(-50%, -56px); } html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
+      /* THE WHOLE BLOCK IN THE MIDDLE (his ask 2026-12-05: "raise up the logo and ... the entire block ... centered on the screen and right
+         now it looks a little bit low"): it still starts with the tile on the centre, where Android's own splash drew it, so the handover
+         never jumps; as the stadium fades in (b-bg-in) the logo, the name and the lights rise together until the block is centred. */
+      html.b-world #boot .b-wrap { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+      html.b-world.b-bg-in #boot .b-wrap { transform: translate(-50%, -50%); }
+      @media (prefers-reduced-motion: reduce) { html.b-world #boot .b-wrap { transition: none; } }
       @media (prefers-reduced-motion: reduce) {
         #boot img, #boot .b-name { animation: none; }
         #boot .b-dots i::after, #boot .b-dots i::before { animation: none; }
@@ -203,7 +209,7 @@
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-BU6Wm4as.js"></script>
+    <script type="module" crossorigin src="/assets/index-CvyuZFt4.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BCzDUPGK.js">
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-CO98nR4U.js">
