@@ -119,10 +119,17 @@
          Members never get the class, so none of this applies and its picture never downloads for them.
          The blurred night stadium behind, the logo on its theme tile as a flat, the name on its own in white, and the four lights as
          small round flats (purple, then three blue, as the splash always was) pressing in one after another, never turning white. */
-      html.b-world #boot { background: #0b1113; overflow: hidden; }
+      /* ONE SCREEN FROM THE TAP (2026-12-04, his "the app loading icon and background ... look like the splash screen we just designed"):
+         Android draws its own splash first, a flat colour with one icon on the screen's centre, and it cannot draw a picture. So the test
+         build's Android splash is #1a2a26 (this screen's average) with the same tile on the same centre (rdm-native build-engine-test.mjs),
+         this page starts on that colour with the tile pinned to the centre and still, and the blurred stadium fades in behind it once its
+         picture is decoded (b-bg-in, the script at the end of the body). The name and the lights sit under the tile. */
+      html.b-world #boot { background: #1a2a26; overflow: hidden; }
       html.b-world #boot::before { content: ""; position: absolute; inset: -40px; background: url(/world/world-night.webp) 45% 40% / cover no-repeat;
-        filter: blur(14px) brightness(.55) saturate(1.1); transform: scale(1.08); }
-      html.b-world #boot .b-wrap { position: relative; gap: 24px; }
+        filter: blur(14px) brightness(.55) saturate(1.1); transform: scale(1.08); opacity: 0; transition: opacity .5s ease; }
+      html.b-world.b-bg-in #boot::before { opacity: 1; }
+      html.b-world #boot .b-wrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -64px); gap: 24px; }
+      html.b-world #boot img { animation: none; }
       html.b-world #boot img { box-sizing: border-box; width: 128px; height: 128px; padding: 12px; border: 2px solid #000; border-radius: 26px;
         background-color: var(--b-tile, #058890);
         background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -137,7 +144,7 @@
       html.b-world #boot .b-dots i:nth-child(4) { animation-delay: 1.5s; }
       html.b-world #boot .b-dots i::before, html.b-world #boot .b-dots i::after { display: none; }
       @keyframes b-press { 0%, 30%, 100% { transform: translateY(0); box-shadow: 0 3px 0 #06090b, 0 6px 7px -3px rgba(0,0,0,.4); } 8%, 20% { transform: translateY(3px); box-shadow: 0 0 0 #06090b; } }
-      @media (max-width: 500px) { html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
+      @media (max-width: 500px) { html.b-world #boot .b-wrap { transform: translate(-50%, -56px); } html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
       @media (prefers-reduced-motion: reduce) {
         #boot img, #boot .b-name { animation: none; }
         #boot .b-dots i::after, #boot .b-dots i::before { animation: none; }
@@ -196,7 +203,7 @@
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-DOCCGCQk.js"></script>
+    <script type="module" crossorigin src="/assets/index-BJ3kKGRe.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-xy9g0EdQ.js">
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-CO98nR4U.js">
@@ -210,6 +217,19 @@
         <div class="b-dots" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
+    <!-- THE LAUNCH SCREEN IS READY (2026-12-04): on a new-look device, once the stadium picture is decoded, fade it in; then tell the
+         test APK's Android splash it can hand over (RdmNavigationBar.splashReady; only the test build holds for it, and it gives up after
+         4s by itself). Not on requestAnimationFrame: while Android holds its splash the page is not drawn, so frames never come. -->
+    <script>
+      (function () {
+        var sent = false, h = document.documentElement;
+        var send = function () { if (sent) return; sent = true; if (h.classList.contains("b-world")) h.classList.add("b-bg-in");
+          try { var p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.RdmNavigationBar; if (p && p.splashReady) p.splashReady(); } catch (e) {} };
+        if (!h.classList.contains("b-world")) { send(); return; }
+        try { var im = new Image(); im.src = "/world/world-night.webp"; if (im.decode) im.decode().then(send, send); else im.onload = im.onerror = send; } catch (e) { send(); }
+        setTimeout(send, 2500);
+      })();
+    </script>
     <div id="root"></div>
   </body>
 </html>
