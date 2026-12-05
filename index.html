@@ -121,10 +121,10 @@
          small round flats (purple, then three blue, as the splash always was) pressing in one after another, never turning white. */
       /* ONE SCREEN FROM THE TAP (2026-12-04, his "the app loading icon and background ... look like the splash screen we just designed"):
          Android draws its own splash first, a flat colour with one icon on the screen's centre, and it cannot draw a picture. So the test
-         build's Android splash is #1a2a26 (this screen's average) with the same tile on the same centre (rdm-native build-engine-test.mjs),
+         build's Android splash is #047078, the darker brand blue (his pick D, 2026-12-04, "Maybe blue background?"), with the same tile on the same centre (rdm-native build-engine-test.mjs),
          this page starts on that colour with the tile pinned to the centre and still, and the blurred stadium fades in behind it once its
          picture is decoded (b-bg-in, the script at the end of the body). The name and the lights sit under the tile. */
-      html.b-world #boot { background: #1a2a26; overflow: hidden; }
+      html.b-world #boot { background: #047078; overflow: hidden; }
       html.b-world #boot::before { content: ""; position: absolute; inset: -40px; background: url(/world/world-night.webp) 45% 40% / cover no-repeat;
         filter: blur(14px) brightness(.55) saturate(1.1); transform: scale(1.08); opacity: 0; transition: opacity .5s ease; }
       html.b-world.b-bg-in #boot::before { opacity: 1; }
