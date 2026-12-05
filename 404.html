@@ -126,7 +126,7 @@
          picture is decoded (b-bg-in, the script at the end of the body). The name and the lights sit under the tile. */
       html.b-world #boot { background: #047078; overflow: hidden; }
       html.b-world #boot::before { content: ""; position: absolute; inset: -40px; background: url(/world/world-night.webp) 45% 40% / cover no-repeat;
-        filter: blur(14px) brightness(.55) saturate(1.1); transform: scale(1.08); opacity: 0; transition: opacity .5s ease; }
+        filter: blur(14px) brightness(.55) saturate(1.1); transform: scale(1.08); opacity: 0; transition: opacity 1.1s ease; }
       html.b-world.b-bg-in #boot::before { opacity: 1; }
       html.b-world #boot .b-wrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -64px); gap: 24px; }
       html.b-world #boot img { animation: none; }
@@ -203,9 +203,9 @@
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-3V8ycNYY.js"></script>
+    <script type="module" crossorigin src="/assets/index-N30fnoQR.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
-    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-xy9g0EdQ.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BCzDUPGK.js">
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-CO98nR4U.js">
     <link rel="stylesheet" crossorigin href="/assets/index-DgAJneH_.css">
   </head>
@@ -220,14 +220,21 @@
     <!-- THE LAUNCH SCREEN IS READY (2026-12-04): on a new-look device, once the stadium picture is decoded, fade it in; then tell the
          test APK's Android splash it can hand over (RdmNavigationBar.splashReady; only the test build holds for it, and it gives up after
          4s by itself). Not on requestAnimationFrame: while Android holds its splash the page is not drawn, so frames never come. -->
+    <!-- THE BLUE STAYS A MOMENT, THEN THE STADIUM COMES UP SLOWLY (2026-12-04, his: "The blue of the launch screen can last a little
+         longer so it doesn't look like a mistake? Maybe even fade in the background image"): Android's splash hands over as soon as
+         this page has the same blue and tile up (300ms, or the picture, whichever first), the blue holds until 900ms from here, then the
+         stadium fades in over 1.1s; main.jsx keeps this screen until that fade is done (window.__bBgInAt). -->
     <script>
       (function () {
-        var sent = false, h = document.documentElement;
-        var send = function () { if (sent) return; sent = true; if (h.classList.contains("b-world")) h.classList.add("b-bg-in");
+        var sent = false, shown = false, h = document.documentElement, t0 = Date.now();
+        var send = function () { if (sent) return; sent = true;
           try { var p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.RdmNavigationBar; if (p && p.splashReady) p.splashReady(); } catch (e) {} };
         if (!h.classList.contains("b-world")) { send(); return; }
-        try { var im = new Image(); im.src = "/world/world-night.webp"; if (im.decode) im.decode().then(send, send); else im.onload = im.onerror = send; } catch (e) { send(); }
-        setTimeout(send, 2500);
+        var show = function () { if (shown) return; shown = true; send();
+          setTimeout(function () { h.classList.add("b-bg-in"); window.__bBgInAt = performance.now(); }, Math.max(0, 900 - (Date.now() - t0))); };
+        try { var im = new Image(); im.src = "/world/world-night.webp"; if (im.decode) im.decode().then(show, show); else im.onload = im.onerror = show; } catch (e) { show(); }
+        setTimeout(send, 300);
+        setTimeout(show, 2500);
       })();
     </script>
     <div id="root"></div>
