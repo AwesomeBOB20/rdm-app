@@ -126,8 +126,15 @@
          build-engine-test.mjs), this page starts on that colour with the block already centred and still, and the blurred stadium fades in
          behind it once its picture is decoded (b-bg-in, the script at the end of the body). */
       html.b-world #boot { background: #047078; overflow: hidden; }
-      html.b-world #boot::before { content: ""; position: absolute; inset: -40px; background: url(/world/world-night.webp) 45% 40% / cover no-repeat;
-        filter: blur(14px) brightness(.55) saturate(1.1); transform: scale(1.08); opacity: 0; transition: opacity 1.1s ease; }
+      /* SMOOTH FROM THE TAP (round 157, his: "the launch screen and the splash screen ... glitchy and not smooth ... I like the animation as
+         you designed it now I just wanted to feel smooth man the entire time"). Three things made it stutter, all fixed without changing
+         the look: the stadium behind was blurred live (a 14px blur over a whole-screen layer while it faded in), so it is now the copy
+         that is already blurred and dimmed (world-night-bg.webp, 6 KB, the same blur(16px) brightness(.5) the page backgrounds use); the
+         four lights pressed by animating their drop shadow, which only the page's own thread can draw and which stalls while the app
+         loads, so now the coloured face slides down over a still dark base (transform only, drawn off that thread); and main.jsx took the
+         screen away part way through its fade. */
+      html.b-world #boot::before { content: ""; position: absolute; inset: -40px; background: url(/world/world-night-bg.webp) 45% 40% / cover no-repeat;
+        opacity: 0; transition: opacity 1.1s ease; will-change: opacity; }
       html.b-world.b-bg-in #boot::before { opacity: 1; }
       html.b-world #boot .b-wrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); gap: 24px; }
       html.b-world #boot img { animation: none; }
@@ -137,14 +144,17 @@
         outline: 1.5px solid rgba(255,255,255,.48); outline-offset: -6px; box-shadow: 0 3px 0 #06090b, 0 7px 9px -3px rgba(0,0,0,.4), 0 14px 30px rgba(0,0,0,.45); }
       html.b-world #boot .b-name { gap: 4px; font-size: 19px; line-height: 1.2; letter-spacing: .26em; padding-left: .26em; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
       html.b-world #boot .b-dots { height: auto; margin-top: 0; }
-      html.b-world #boot .b-dots i { width: 22px; height: 22px; background-color: #06aeb9; background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17));
-        outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; box-shadow: 0 3px 0 #06090b, 0 6px 7px -3px rgba(0,0,0,.4); animation: b-press 2s ease-in-out infinite; }
-      html.b-world #boot .b-dots i:nth-child(1) { background-color: #96318d; }
-      html.b-world #boot .b-dots i:nth-child(2) { animation-delay: .5s; }
-      html.b-world #boot .b-dots i:nth-child(3) { animation-delay: 1s; }
-      html.b-world #boot .b-dots i:nth-child(4) { animation-delay: 1.5s; }
-      html.b-world #boot .b-dots i::before, html.b-world #boot .b-dots i::after { display: none; }
-      @keyframes b-press { 0%, 30%, 100% { transform: translateY(0); box-shadow: 0 3px 0 #06090b, 0 6px 7px -3px rgba(0,0,0,.4); } 8%, 20% { transform: translateY(3px); box-shadow: 0 0 0 #06090b; } }
+      /* each light: the dark base sits 3px low and stays still (the <i>), the coloured face (::before) slides down onto it and back */
+      html.b-world #boot .b-dots i { width: 22px; height: 22px; top: 3px; background: #06090b; box-shadow: 0 3px 7px -3px rgba(0,0,0,.4); }
+      html.b-world #boot .b-dots i::before { display: block; box-sizing: border-box; left: -2px; top: -5px; width: 22px; height: 22px; margin: 0; opacity: 1;
+        border: 2px solid #000; border-radius: 50%; background-color: #06aeb9; background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17));
+        outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; will-change: transform; animation: b-press 2s ease-in-out infinite; }
+      html.b-world #boot .b-dots i:nth-child(1)::before { background-color: #96318d; border-color: #000; }
+      html.b-world #boot .b-dots i:nth-child(2)::before { animation-delay: .5s; }
+      html.b-world #boot .b-dots i:nth-child(3)::before { animation-delay: 1s; }
+      html.b-world #boot .b-dots i:nth-child(4)::before { animation-delay: 1.5s; }
+      html.b-world #boot .b-dots i::after { display: none; }
+      @keyframes b-press { 0%, 30%, 100% { transform: translateY(0); } 8%, 20% { transform: translateY(3px); } }
       @media (max-width: 500px) { html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
       /* THE WHOLE BLOCK IN THE MIDDLE, FROM THE FIRST FRAME (his ask 2026-12-05: "raise up the logo and ... the entire block ... centered on
          the screen", then "Center the splash and launch screen content" with "Centered from the start"): the logo, the name and the lights
@@ -155,7 +165,7 @@
         #boot .b-dots i::after, #boot .b-dots i::before { animation: none; }
         #boot .b-dots i:nth-child(1)::after { opacity: 1; }
         #boot.is-leaving img { transform: none; }
-        html.b-world #boot .b-dots i { animation: none; }
+        html.b-world #boot .b-dots i::before { animation: none; }
       }
     </style>
     <!-- THEME, APPLIED BEFORE THE FIRST PAINT.
@@ -208,7 +218,7 @@
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-D9BTfbrW.js"></script>
+    <script type="module" crossorigin src="/assets/index-DlEZixHj.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BCzDUPGK.js">
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-CO98nR4U.js">
@@ -237,7 +247,7 @@
         if (!h.classList.contains("b-world")) { send(); return; }
         var show = function () { if (shown) return; shown = true; send();
           setTimeout(function () { h.classList.add("b-bg-in"); window.__bBgInAt = performance.now(); }, Math.max(0, 900 - (Date.now() - t0))); };
-        try { var im = new Image(); im.src = "/world/world-night.webp"; if (im.decode) im.decode().then(show, show); else im.onload = im.onerror = show; } catch (e) { show(); }
+        try { var im = new Image(); im.src = "/world/world-night-bg.webp"; if (im.decode) im.decode().then(show, show); else im.onload = im.onerror = show; } catch (e) { show(); }
         setTimeout(send, 300);
         setTimeout(show, 2500);
       })();
