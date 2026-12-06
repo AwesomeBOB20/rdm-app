@@ -133,9 +133,14 @@
          four lights pressed by animating their drop shadow, which only the page's own thread can draw and which stalls while the app
          loads, so now the coloured face slides down over a still dark base (transform only, drawn off that thread); and main.jsx took the
          screen away part way through its fade. */
-      html.b-world #boot::before { content: ""; position: absolute; inset: -40px; background: url(/world/world-night-bg.webp) 45% 40% / cover no-repeat;
+      /* ONE PICTURE, NEVER IN PIECES (2026-12-06, his: "The splash and launch screen are glitching out still, why is it glitching out" and
+         "blue glitching squares and rectangles everywhere"). The stadium behind was a page layer, which the phone draws in tiles, and while
+         the app decoded its ~30 pictures under this screen (WorldPrep) the tiles came late, so the blue showed through in squares while it
+         faded in. Now it is drawn ONCE into a canvas (a canvas is one picture to the phone, it cannot arrive in tiles) and only then faded
+         in; WorldPrep's pictures wait until that fade is done. Same picture, same crop (cover at 45% 40%), same 1.1s fade. */
+      html.b-world #boot .b-bg { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
         opacity: 0; transition: opacity 1.1s ease; will-change: opacity; }
-      html.b-world.b-bg-in #boot::before { opacity: 1; }
+      html.b-world.b-bg-in #boot .b-bg { opacity: 1; }
       html.b-world #boot .b-wrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); gap: 24px; }
       html.b-world #boot img { animation: none; }
       html.b-world #boot img { box-sizing: border-box; width: 128px; height: 128px; padding: 12px; border: 2px solid #000; border-radius: 26px;
@@ -218,7 +223,7 @@
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-ulw5UfO3.js"></script>
+    <script type="module" crossorigin src="/assets/index-DKuP84vQ.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BCzDUPGK.js">
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-CO98nR4U.js">
@@ -247,7 +252,21 @@
         if (!h.classList.contains("b-world")) { send(); return; }
         var show = function () { if (shown) return; shown = true; send();
           setTimeout(function () { h.classList.add("b-bg-in"); window.__bBgInAt = performance.now(); }, Math.max(0, 900 - (Date.now() - t0))); };
-        try { var im = new Image(); im.src = "/world/world-night-bg.webp"; if (im.decode) im.decode().then(show, show); else im.onload = im.onerror = show; } catch (e) { show(); }
+        /* the stadium drawn once into a canvas under the logo, cropped like background-size: cover at 45% 40%, then shown */
+        var paint = function () {
+          try {
+            var boot = document.getElementById("boot"); if (!boot || !im.naturalWidth) { show(); return; }
+            var cv = document.createElement("canvas"); cv.className = "b-bg"; cv.setAttribute("aria-hidden", "true");
+            var W = innerWidth + 80, H = innerHeight + 80, k = Math.min(window.devicePixelRatio || 1, 1.5);
+            cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+            var g = cv.getContext("2d"), sc = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+            g.drawImage(im, (cv.width - dw) * 0.45, (cv.height - dh) * 0.40, dw, dh);
+            boot.insertBefore(cv, boot.firstChild);
+          } catch (e) { /* no canvas: the plain blue stays */ }
+          show();
+        };
+        var im = new Image();
+        try { im.src = "/world/world-night-bg.webp"; if (im.decode) im.decode().then(paint, show); else { im.onload = paint; im.onerror = show; } } catch (e) { show(); }
         setTimeout(send, 300);
         setTimeout(show, 2500);
       })();
