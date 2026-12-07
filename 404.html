@@ -154,11 +154,16 @@
          kept whole: the same 2s cycle and 0.5s steps, the same ping and ring curves, each ring still going when the next light pings. Only
          the drawing is the new look's: each light a 22px socket, its ping a flat (the shade and the white line inside), and the ring sized to
          this spacing (22px lights 16px apart, so 76px reaches the next light as 60px did) in a lighter teal so it reads on the blue screen.
-         Opacity and transform only, as before. (This replaces the 12-04 pressing lights, b-press.) */
-      html.b-world #boot .b-dots i { width: 22px; height: 22px; background: rgba(255,255,255,.16); }
-      html.b-world #boot .b-dots i::after { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17));
-        outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; }
-      html.b-world #boot .b-dots i::before { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-color: #5fd3da; }
+         Opacity and transform only, as before.
+         STEADY LIGHTS (same day, card 9 of round 3: "i wanted the actual light, but not them lighting up", then "you can animate them
+         pressing in tho"): the lights are always lit, purple then teal, and never flash. On each beat the light presses 3px into its dark
+         base and the ring goes out from behind it, on the old sonar's timing. */
+      html.b-world #boot .b-dots i { box-sizing: border-box; width: 22px; height: 22px; top: 3px; background: #06090b; box-shadow: 0 3px 7px -3px rgba(0,0,0,.4); }
+      html.b-world #boot .b-dots i::after { inset: auto; left: -2px; top: -5px; width: 22px; height: 22px; box-sizing: border-box; opacity: 1;
+        background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17));
+        outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; animation-name: b-press; animation-timing-function: ease-in-out; }
+      html.b-world #boot .b-dots i::before { width: 76px; height: 76px; margin: -41px 0 0 -38px; z-index: -1; border-color: #5fd3da; }
+      @keyframes b-press { 0%, 30%, 100% { transform: translateY(0); } 8%, 20% { transform: translateY(3px); } }
       html.b-world #boot .b-dots i:nth-child(1)::before { border-color: #d276ca; }
       @media (max-width: 500px) { html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
       /* THE WHOLE BLOCK IN THE MIDDLE, FROM THE FIRST FRAME (his ask 2026-12-05: "raise up the logo and ... the entire block ... centered on
@@ -170,7 +175,7 @@
         #boot .b-dots i::after, #boot .b-dots i::before { animation: none; }
         #boot .b-dots i:nth-child(1)::after { opacity: 1; }
         #boot.is-leaving img { transform: none; }
-        html.b-world #boot .b-dots i::before { animation: none; }
+        html.b-world #boot .b-dots i::before, html.b-world #boot .b-dots i::after { animation: none; }
       }
     </style>
     <!-- THEME, APPLIED BEFORE THE FIRST PAINT.
