@@ -149,17 +149,17 @@
         outline: 1.5px solid rgba(255,255,255,.48); outline-offset: -6px; box-shadow: 0 3px 0 #06090b, 0 7px 9px -3px rgba(0,0,0,.4), 0 14px 30px rgba(0,0,0,.45); }
       html.b-world #boot .b-name { gap: 4px; font-size: 19px; line-height: 1.2; letter-spacing: .26em; padding-left: .26em; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
       html.b-world #boot .b-dots { height: auto; margin-top: 0; }
-      /* each light: the dark base sits 3px low and stays still (the <i>), the coloured face (::before) slides down onto it and back */
-      html.b-world #boot .b-dots i { width: 22px; height: 22px; top: 3px; background: #06090b; box-shadow: 0 3px 7px -3px rgba(0,0,0,.4); }
-      html.b-world #boot .b-dots i::before { display: block; box-sizing: border-box; left: -2px; top: -5px; width: 22px; height: 22px; margin: 0; opacity: 1;
-        border: 2px solid #000; border-radius: 50%; background-color: #06aeb9; background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17));
-        outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; will-change: transform; animation: b-press 2s ease-in-out infinite; }
-      html.b-world #boot .b-dots i:nth-child(1)::before { background-color: #96318d; border-color: #000; }
-      html.b-world #boot .b-dots i:nth-child(2)::before { animation-delay: .5s; }
-      html.b-world #boot .b-dots i:nth-child(3)::before { animation-delay: 1s; }
-      html.b-world #boot .b-dots i:nth-child(4)::before { animation-delay: 1.5s; }
-      html.b-world #boot .b-dots i::after { display: none; }
-      @keyframes b-press { 0%, 30%, 100% { transform: translateY(0); } 8%, 20% { transform: translateY(3px); } }
+      /* THE OLD SONAR, IN THE NEW LOOK (2026-12-07, his: "Hell nah do you remember the last sonar we had?" then "base the new one off the
+         old sonar", after two rounds of new ideas in 0-DOCS/mockups/beat-loader-2026-12-07 that he turned down). The member sonar above is
+         kept whole: the same 2s cycle and 0.5s steps, the same ping and ring curves, each ring still going when the next light pings. Only
+         the drawing is the new look's: each light a 22px socket, its ping a flat (the shade and the white line inside), and the ring sized to
+         this spacing (22px lights 16px apart, so 76px reaches the next light as 60px did) in a lighter teal so it reads on the blue screen.
+         Opacity and transform only, as before. (This replaces the 12-04 pressing lights, b-press.) */
+      html.b-world #boot .b-dots i { width: 22px; height: 22px; background: rgba(255,255,255,.16); }
+      html.b-world #boot .b-dots i::after { background-image: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.17));
+        outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; }
+      html.b-world #boot .b-dots i::before { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-color: #5fd3da; }
+      html.b-world #boot .b-dots i:nth-child(1)::before { border-color: #d276ca; }
       @media (max-width: 500px) { html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
       /* THE WHOLE BLOCK IN THE MIDDLE, FROM THE FIRST FRAME (his ask 2026-12-05: "raise up the logo and ... the entire block ... centered on
          the screen", then "Center the splash and launch screen content" with "Centered from the start"): the logo, the name and the lights
