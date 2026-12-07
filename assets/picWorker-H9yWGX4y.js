@@ -1,0 +1,1 @@
+(function(){self.onmessage=async e=>{let{id:t,bmp:n}=e.data;try{let e=new OffscreenCanvas(n.width,n.height);e.getContext(`2d`).drawImage(n,0,0),n.close();let r=await e.convertToBlob({type:`image/png`});self.postMessage({id:t,blob:r})}catch(e){try{n.close()}catch{}self.postMessage({id:t,err:String(e&&e.message||e)})}}})();

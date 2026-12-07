@@ -1,0 +1,1 @@
+function e(){let e=[...document.querySelectorAll(`.stage .page__title`)].filter(e=>!e.closest(`.pagewrap--kept`));return e.length<=1?e[0]||null:e.filter(e=>e.offsetParent!==null).pop()||null}export{e as t};
