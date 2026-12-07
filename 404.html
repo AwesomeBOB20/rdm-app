@@ -223,7 +223,7 @@
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-_0zlVH0B.js"></script>
+    <script type="module" crossorigin src="/assets/index-7BUOfxRI.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BCzDUPGK.js">
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-CO98nR4U.js">
@@ -260,6 +260,10 @@
             var W = innerWidth + 80, H = innerHeight + 80, k = Math.min(window.devicePixelRatio || 1, 1.5);
             cv.width = Math.round(W * k); cv.height = Math.round(H * k);
             var g = cv.getContext("2d"), sc = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+            /* SOFT, NOT SQUARE (2026-12-07, his: "it looked more square 8 bit rather than nice blurry"): the picture is a small blurred copy (1028x398),
+               and a tall phone shows a thin slice of it stretched about 4x, so its compression blocks showed as squares. Blurred again here,
+               once, at the size it is drawn (4 of its own pixels); a browser without canvas filters draws it as before. */
+            try { g.filter = "blur(" + Math.round(4 * sc) + "px)"; } catch (e) {}
             g.drawImage(im, (cv.width - dw) * 0.45, (cv.height - dh) * 0.40, dw, dh);
             boot.insertBefore(cv, boot.firstChild);
           } catch (e) { /* no canvas: the plain blue stays */ }
