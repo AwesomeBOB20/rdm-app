@@ -164,6 +164,11 @@
         outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; animation-name: b-press; animation-timing-function: ease-in-out; }
       html.b-world #boot .b-dots i::before { width: 76px; height: 76px; margin: -41px 0 0 -38px; z-index: -1; border-color: #5fd3da; }
       @keyframes b-press { 0%, 30%, 100% { transform: translateY(0); } 8%, 20% { transform: translateY(3px); } }
+      /* SLOWER (his, same evening: "okay 9 but slower"): a 3s bar, one light every 0.75s (80 a minute, was 120). The same curves. */
+      html.b-world #boot .b-dots i::after, html.b-world #boot .b-dots i::before { animation-duration: 3s; }
+      html.b-world #boot .b-dots i:nth-child(2)::after, html.b-world #boot .b-dots i:nth-child(2)::before { animation-delay: .75s; }
+      html.b-world #boot .b-dots i:nth-child(3)::after, html.b-world #boot .b-dots i:nth-child(3)::before { animation-delay: 1.5s; }
+      html.b-world #boot .b-dots i:nth-child(4)::after, html.b-world #boot .b-dots i:nth-child(4)::before { animation-delay: 2.25s; }
       html.b-world #boot .b-dots i:nth-child(1)::before { border-color: #d276ca; }
       @media (max-width: 500px) { html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
       /* THE WHOLE BLOCK IN THE MIDDLE, FROM THE FIRST FRAME (his ask 2026-12-05: "raise up the logo and ... the entire block ... centered on
