@@ -172,6 +172,11 @@
       html.b-world #boot .b-dots i:nth-child(2)::after, html.b-world #boot .b-dots i:nth-child(2)::before { animation-delay: 1s; }
       html.b-world #boot .b-dots i:nth-child(3)::after, html.b-world #boot .b-dots i:nth-child(3)::before { animation-delay: 2s; }
       html.b-world #boot .b-dots i:nth-child(4)::after, html.b-world #boot .b-dots i:nth-child(4)::before { animation-delay: 3s; }
+      /* THE LIGHTS STAY LIT (2026-12-08, his: "i wanted these to stay colored"): each light keeps its colour the whole time (the first purple,
+         the rest teal) and the beat is the press and the ring going out, so nothing fades back to an empty socket. Transform only, so it
+         runs off the main thread in every browser. */
+      html.b-world #boot .b-dots i::after { opacity: 1; animation-name: b-lit; }
+      @keyframes b-lit { 0% { transform: scale(1.14); } 8% { transform: scale(1); } 100% { transform: scale(1); } }
       @media (max-width: 500px) { html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
       /* THE WHOLE BLOCK IN THE MIDDLE, FROM THE FIRST FRAME (his ask 2026-12-05: "raise up the logo and ... the entire block ... centered on
          the screen", then "Center the splash and launch screen content" with "Centered from the start"): the logo, the name and the lights
@@ -183,6 +188,7 @@
         #boot .b-dots i:nth-child(1)::after { opacity: 1; }
         #boot.is-leaving img { transform: none; }
         html.b-world #boot .b-dots i::before { animation: none; }
+        html.b-world #boot .b-dots i::after { opacity: 1; }
       }
     </style>
     <!-- THEME, APPLIED BEFORE THE FIRST PAINT.
