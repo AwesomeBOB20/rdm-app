@@ -162,13 +162,13 @@
         outline: 1.2px solid rgba(255,255,255,.5); outline-offset: -5px; }
       html.b-world #boot .b-dots i::before { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-color: #5fd3da; }
       html.b-world #boot .b-dots i:nth-child(1)::before { border-color: #d276ca; }
-      /* 100 A MINUTE (2026-12-07, his: "make the splash screen animation slower like 100 bpm"): a light every 0.6s (was 0.5s, 120 a minute), the
-         cycle 2.4s (was 2s), so the four lights are one bar of 4/4 at 100. The ping and ring curves are percentages of the cycle, so they
+      /* 60 A MINUTE (2026-12-07, his: "make the splash screen animation slower like 100 bpm", then "splash 60bpm now"): a light every second
+         (members 0.5s, 120 a minute), the cycle 4s, so the four lights are one bar of 4/4 at 60. The ping and ring curves are percentages of the cycle, so they
          stretch with it. New look only; the member sonar above is untouched. */
-      html.b-world #boot .b-dots i::after, html.b-world #boot .b-dots i::before { animation-duration: 2.4s; }
-      html.b-world #boot .b-dots i:nth-child(2)::after, html.b-world #boot .b-dots i:nth-child(2)::before { animation-delay: .6s; }
-      html.b-world #boot .b-dots i:nth-child(3)::after, html.b-world #boot .b-dots i:nth-child(3)::before { animation-delay: 1.2s; }
-      html.b-world #boot .b-dots i:nth-child(4)::after, html.b-world #boot .b-dots i:nth-child(4)::before { animation-delay: 1.8s; }
+      html.b-world #boot .b-dots i::after, html.b-world #boot .b-dots i::before { animation-duration: 4s; }
+      html.b-world #boot .b-dots i:nth-child(2)::after, html.b-world #boot .b-dots i:nth-child(2)::before { animation-delay: 1s; }
+      html.b-world #boot .b-dots i:nth-child(3)::after, html.b-world #boot .b-dots i:nth-child(3)::before { animation-delay: 2s; }
+      html.b-world #boot .b-dots i:nth-child(4)::after, html.b-world #boot .b-dots i:nth-child(4)::before { animation-delay: 3s; }
       @media (max-width: 500px) { html.b-world #boot img { width: 112px; height: 112px; border-radius: 22px; } html.b-world #boot .b-name { font-size: 16px; letter-spacing: .22em; } }
       /* THE WHOLE BLOCK IN THE MIDDLE, FROM THE FIRST FRAME (his ask 2026-12-05: "raise up the logo and ... the entire block ... centered on
          the screen", then "Center the splash and launch screen content" with "Centered from the start"): the logo, the name and the lights
