@@ -1,1 +1,0 @@
-var e={time:`live`,wx:`live`},t=()=>e,n=t=>{Object.assign(e,t)};export{t as n,n as t};
