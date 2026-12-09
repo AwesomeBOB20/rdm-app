@@ -233,7 +233,7 @@
     <script>
       (function () {
         try {
-          if (localStorage.getItem("rdm.world.device") !== "1" || localStorage.getItem("rdm.home.new") === "0") return;
+          /* every device since 2026-12-08 (the new look is everyone's, newHome.js), fresh ones too; only the admin's switch says "0" */ if (localStorage.getItem("rdm.home.new") === "0") return;
           var h = document.documentElement; h.classList.add("b-world");
           var TILE = { purple: "#96318d", teal: "#058890", orange: "#d35400" };
           var t = (JSON.parse(localStorage.getItem("rdm.appearance") || "{}") || {}).theme;
