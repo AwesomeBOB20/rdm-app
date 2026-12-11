@@ -191,62 +191,29 @@
         html.b-world #boot .b-dots i::after { opacity: 1; }
       }
     </style>
-    <!-- THEME, APPLIED BEFORE THE FIRST PAINT.
-         Everything above this point (the root background, the boot splash, the theme-color meta) is
-         hard-coded for the default RDM look, and it has to be: it paints before any CSS bundle or module
-         exists. A student on a theme would therefore get an untouched-brand launch screen and an
-         untouched-brand Android system bar, then watch the app arrive in a different colour — and the OS
-         bar would simply STAY wrong, because Chrome samples the html element's background colour and
-         nothing later re-samples it.
-
-         So this runs first, synchronously, from the same localStorage key src/appearance.js owns, and
-         AFTER the static <style> block above rather than before it — cascade order matters here: both
-         set `html`'s background-color at equal specificity, and the LATER one in the document wins. This
-         was written before the static block on the first attempt, which is why it silently lost every
-         time (proven with a real page load, not assumed — getComputedStyle kept reading the static
-         literal no matter what this script set). A classic inline script is deliberate: a module script
-         is deferred and would run AFTER the first paint, which is the whole thing being avoided.
-
-         The map is a COPY of --nav-bg / --boot-bg from each palette in src/index.css. It cannot import
-         them (no bundle yet), so dev-harness/_navbg-check.cjs asserts the two agree and fails loudly if
-         a theme is added or edited here without the other. -->
-    <script>
-      (function () {
-        var NAV = { purple: "#3f223e", teal: "#0f3a40", orange: "#492512" };
-        var BOOT = { purple: "#4e284c", teal: "#0d484f", orange: "#5b2c10" };
-        try {
-          var t = (JSON.parse(localStorage.getItem("rdm.appearance") || "{}") || {}).theme;
-          if (!t || !NAV[t]) return;                      // unknown or "rdm" -> the literals above stand
-          document.documentElement.setAttribute("data-theme", t);
-          var st = document.createElement("style");
-          // same three surfaces the static <style> block above sets, overridden for this theme
-          st.textContent = "html,body{background-color:" + NAV[t] + "}#boot{background-color:" + BOOT[t] + "}";
-          document.head.appendChild(st);
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", NAV[t]);
-        } catch (e) { /* storage off / private mode — the default RDM colours above are correct */ }
-      })();
-    </script>
+    <!-- NO THEME BEFORE THE FIRST PAINT ANY MORE (2026-12-11, Anthony: "There's no more point in the color themes for the app so let's
+         remove them"). A script stood here that read rdm.appearance and painted the html background, the launch screen and the
+         theme-color meta in a saved Purple / Teal / Orange before any module ran. Every account is on RDM now (src/appearance.js), so
+         the RDM literals above are right for everyone, and a device that still has a retired theme saved gets RDM from its first
+         frame. dev-harness/_navbg-check.cjs and _settingsicons.cjs fail if a theme is applied here again. -->
     <!-- THE NEW LOOK'S LAUNCH SCREEN, ADMIN DEVICES ONLY (2026-12-04): the same two marks src/stadium/newHome.js keeps (this device has
          worn the new look, and the switch in Settings > Look is not off). A member's device never has the first, so it keeps the splash
-         above untouched. The tile takes the theme's logo colour (--home-logo-bg in src/index.css). -->
+         above untouched. The tile is RDM's (it took a color theme's logo colour until the themes went, 2026-12-11). -->
     <script>
       (function () {
         try {
           /* every device since 2026-12-08 (the new look is everyone's, newHome.js), fresh ones too; only the admin's switch says "0" */ if (localStorage.getItem("rdm.home.new") === "0") return;
           var h = document.documentElement; h.classList.add("b-world");
-          var TILE = { purple: "#96318d", teal: "#058890", orange: "#d35400" };
-          var t = (JSON.parse(localStorage.getItem("rdm.appearance") || "{}") || {}).theme;
-          if (TILE[t]) h.style.setProperty("--b-tile", TILE[t]);
+          /* (the tile took a saved color theme's logo colour; there are no color themes since 2026-12-11) */
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-2DrZ9l4H.js"></script>
+    <script type="module" crossorigin src="/assets/index-8ucLmjug.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BCzDUPGK.js">
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-CO98nR4U.js">
-    <link rel="modulepreload" crossorigin href="/assets/AuthProvider-BOyn9Csb.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DBJaK07X.css">
+    <link rel="modulepreload" crossorigin href="/assets/AuthProvider-DMcSINe4.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Da422xlr.css">
   </head>
   <body>
     <div id="boot">
