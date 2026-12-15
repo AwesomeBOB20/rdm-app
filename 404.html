@@ -204,19 +204,22 @@
     <script>
       (function () {
         try {
-          /* every device since 2026-12-08 (the new look is everyone's, newHome.js), fresh ones too; only the admin's switch says "0" */ if (localStorage.getItem("rdm.home.new") === "0") return;
+          /* every device since 2026-12-08 (the new look is everyone's, newHome.js), fresh ones too; only the admin's switch says "0" */
+          /* html.rdm-oldlook: the ONE mark the old look's background answers to (App.css .shell, auth.css .auth, 2026-12-14, his "randomly,
+             the old background for the app shows up"). Set here before the first paint; stadium/newHome.js keeps it in step after. */
+          if (localStorage.getItem("rdm.home.new") === "0") { document.documentElement.classList.add("rdm-oldlook"); return; }
           var h = document.documentElement; h.classList.add("b-world"); h.classList.add("b-booting");   /* App.css: the hidden tools laid out while this screen is up; main.jsx takes it off */
           /* (the tile took a saved color theme's logo colour; there are no color themes since 2026-12-11) */
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-TGB9C8FE.js"></script>
+    <script type="module" crossorigin src="/assets/index-B6MMtIdX.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BCzDUPGK.js">
     <link rel="modulepreload" crossorigin href="/assets/supabase-BTcJDuSC.js">
     <link rel="modulepreload" crossorigin href="/assets/AuthProvider-Dc4IUiCj.js">
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-DHUvI8UM.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-ClMNuUTW.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-AJLNGDzi.css">
   </head>
   <body>
     <div id="boot">
