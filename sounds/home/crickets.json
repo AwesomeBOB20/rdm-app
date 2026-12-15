@@ -1,0 +1,48 @@
+{
+ "_what": "written by 0-DOCS/sound-samples/build_crickets.py from 0-DOCS/sound-samples/crickets.json; homeSounds.js levels each file from its lufs",
+ "pad": {
+  "file": "amb-crickets-pad",
+  "lufs": -30.3,
+  "src": "451570",
+  "from_sec": 1.0,
+  "sec": 40
+ },
+ "bursts": [
+  {
+   "file": "fx-cricket-1",
+   "lufs": -26.4,
+   "src": "753272",
+   "cut": [
+    3.0,
+    5.8
+   ]
+  },
+  {
+   "file": "fx-cricket-2",
+   "lufs": -26.4,
+   "src": "753272",
+   "cut": [
+    12.75,
+    15.5
+   ]
+  },
+  {
+   "file": "fx-cricket-3",
+   "lufs": -26.2,
+   "src": "495396",
+   "cut": [
+    22.0,
+    24.85
+   ]
+  },
+  {
+   "file": "fx-cricket-4",
+   "lufs": -26.4,
+   "src": "495396",
+   "cut": [
+    65.95,
+    68.55
+   ]
+  }
+ ]
+}
