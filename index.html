@@ -61,7 +61,9 @@
          Everything here is self-contained (no CSS bundle, no webfont) for the same reason.
          React removes it when the app is ready — see dismissBootSplash() in src/main.jsx. */
       #boot {
-        position: fixed; inset: 0; z-index: 100;
+        /* 9000 (2026-12-21, his: "the slide up options menu randomly shows up in the splash screen"): it was 100, under the app's sheets and popups
+           (--z-app-overlay, 500). Above everything the app draws, below only the turn-your-phone screen (.rotatehint, 9999). */
+        position: fixed; inset: 0; z-index: 9000;
         display: grid; place-items: center;
         background-color: #234048;
         /* the identical layer the app shell uses (.shell in App.css), so when this fades there is
@@ -213,10 +215,10 @@
         } catch (e) { /* storage off: the usual splash */ }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-Nv-SVkXW.js"></script>
+    <script type="module" crossorigin src="/assets/index-DdQGfYqp.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-n5LQ9ujS.js">
     <link rel="modulepreload" crossorigin href="/assets/react-dom-CQmWuZA8.js">
-    <link rel="modulepreload" crossorigin href="/assets/splash-2rwAAE2J.js">
+    <link rel="modulepreload" crossorigin href="/assets/rehearsal-BqffINHS.js">
     <link rel="modulepreload" crossorigin href="/assets/systemBars-C4fKQARc.js">
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
     <link rel="modulepreload" crossorigin href="/assets/supabase-BTcJDuSC.js">
@@ -224,7 +226,7 @@
     <link rel="modulepreload" crossorigin href="/assets/liveCatalog-DHUvI8UM.js">
     <link rel="modulepreload" crossorigin href="/assets/vault-s-BHM2yf.js">
     <link rel="modulepreload" crossorigin href="/assets/catalog-D5axA5eo.js">
-    <link rel="modulepreload" crossorigin href="/assets/gatedGlobals-DaG5XbN8.js">
+    <link rel="modulepreload" crossorigin href="/assets/gatedGlobals-DCt6aWCk.js">
     <link rel="modulepreload" crossorigin href="/assets/chunk-62JRHF6Z-Cj-4Sd54.js">
     <link rel="modulepreload" crossorigin href="/assets/browserBar-DB6Nmxzu.js">
     <link rel="modulepreload" crossorigin href="/assets/errorReport-BuEZbpL0.js">
